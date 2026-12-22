@@ -1,46 +1,34 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { siteUrl } from "@/data/site";
 import "./globals.css";
-import Preloader from "@/components/Preloader";
-import CustomCursor from "@/components/CustomCursor";
-import Navbar from "@/components/Navbar";
-import SmoothScroll from "@/components/SmoothScroll";
-import PageTransition from "@/components/PageTransition";
-import { CursorProvider } from "@/lib/cursorContext";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
+const newsreader = localFont({
+  variable: "--font-newsreader",
+  src: [
+    { path: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2", weight: "200 800" },
+    { path: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  display: "swap",
+const dmSans = localFont({
+  variable: "--font-dm-sans",
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
 });
 
 export const metadata: Metadata = {
-  title: "Crafteako | Photography & Videography",
+  metadataBase: siteUrl,
+  title: "Crafteako | Photography & Film",
   description:
-    "Crafteako is a luxury photography and videography studio specializing in weddings, graduations, senior portraits, events, and music videos. Cinematic, timeless, and deeply personal.",
+    "Independent photography and film studio by Rijul Poudel. Weddings, proposals, graduations, and music videos.",
   openGraph: {
-    title: "Crafteako | Photography & Videography",
+    title: "Crafteako | Photography & Film",
     description:
-      "Luxury photography and videography — weddings, graduations, portraits, events, music videos.",
+      "Photography and film by Rijul Poudel. Weddings, proposals, graduations, and music videos.",
     siteName: "Crafteako",
     type: "website",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80",
-        width: 1200,
-        height: 630,
-        alt: "Crafteako Studio",
-      },
-    ],
   },
 };
 
@@ -48,17 +36,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body>
-        <SmoothScroll>
-          <CursorProvider>
-            <Preloader />
-            <PageTransition />
-            <CustomCursor />
-            <Navbar />
-            {children}
-          </CursorProvider>
-        </SmoothScroll>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${dmSans.variable}`}
+    >
+      <body className="bg-gallery-white text-pure-ink font-sans antialiased">
+        {children}
       </body>
     </html>
   );

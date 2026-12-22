@@ -1,356 +1,253 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import MagneticButton from "@/components/ui/MagneticButton";
-import SplitText from "@/components/ui/SplitText";
-import { useCursorContext } from "@/lib/cursorContext";
+import { CrafteakoLogo } from "@/components/BrandMarks";
+import { workLinks } from "@/data/sessions";
 
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://instagram.com/crafteako" },
-  { label: "TikTok", href: "https://tiktok.com/@crafteako" },
-  { label: "YouTube", href: "https://youtube.com/@crafteako" },
+const ALBUM_LINKS = [
+  { label: "Asem & Himal", href: "/albums/asem-himal" },
+  { label: "Claire & Daniel", href: "/albums/claire-daniel" },
+  { label: "Samantha & Rob", href: "/albums/samantha-rob" },
+  { label: "Paper Plane", href: "/albums/paperplane" },
+  { label: "Xavier Murray", href: "/albums/xavier" },
 ];
 
-export default function Footer() {
-  const { setState } = useCursorContext();
+const STUDIO_LINKS = [
+  { label: "Full archive", href: "/portfolio" },
+  { label: "Graduation sessions", href: "/graduations" },
+  { label: "About", href: "/#about" },
+  { label: "Inquire", href: "/contact" },
+];
 
+function AnimatedPrairieBirds() {
   return (
-    <>
-      {/* ── PRE-FOOTER CTA — the ask, before the footer strip ── */}
-      <section
-        style={{
-          backgroundColor: "#F5F2ED",
-          padding: "140px clamp(24px, 8vw, 120px) 120px",
-          textAlign: "center",
-          overflow: "hidden",
-        }}
-      >
-        {/* Thin top rule */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            width: "100%",
-            maxWidth: "600px",
-            height: "1px",
-            background: "linear-gradient(90deg, transparent, #E4E1DB, transparent)",
-            margin: "0 auto 80px",
-            transformOrigin: "center",
-          }}
-        />
+    <svg
+      viewBox="0 0 1200 180"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 w-full h-[150px] sm:h-[190px] z-10 overflow-visible"
+    >
+      {/* Distant small flock drifting across left sky */}
+      <g className="flock-path" fill="#F2EFE9">
+        {[
+          { x: 0, y: 112, s: 0.42 },
+          { x: 26, y: 102, s: 0.36 },
+          { x: 48, y: 118, s: 0.4 },
+          { x: 74, y: 108, s: 0.34 },
+          { x: 96, y: 96, s: 0.38 },
+          { x: 122, y: 112, s: 0.32 },
+        ].map((b, idx) => (
+          <g key={idx} transform={`translate(${b.x}, ${b.y}) scale(${b.s})`}>
+            <path
+              className="wing-l wing-slow"
+              d="M0 0 C-7 -9 -16 -10 -24 -4 C-16 -4 -8 -1 0 3 Z"
+            />
+            <path
+              className="wing-r wing-slow"
+              d="M0 0 C7 -9 16 -10 24 -4 C16 -4 8 -1 0 3 Z"
+            />
+          </g>
+        ))}
+      </g>
 
-        <p
-          style={{
-            fontFamily: "var(--font-inter)",
-            fontSize: "0.62rem",
-            textTransform: "uppercase",
-            letterSpacing: "0.45em",
-            color: "rgba(35,35,35,0.4)",
-            marginBottom: "36px",
-          }}
-        >
-          Ready when you are
-        </p>
-
-        <h2
-          style={{
-            fontFamily: "var(--font-playfair)",
-            fontStyle: "italic",
-            fontSize: "clamp(2.8rem, 6vw, 6rem)",
-            fontWeight: 400,
-            letterSpacing: "-0.04em",
-            lineHeight: 1.1,
-            color: "#232323",
-            marginBottom: "56px",
-            maxWidth: "900px",
-            margin: "0 auto 56px",
-          }}
-        >
-          <SplitText
-            text="Let's create something timeless."
-            delay={0.05}
-            stagger={0.06}
-            once
+      {/* Hero soaring bird 1 */}
+      <g className="bird-path-a" fill="#F4F2EC">
+        <g transform="translate(0, 84) scale(0.95)">
+          <ellipse cx="0" cy="2" rx="4.5" ry="1.8" />
+          <path
+            className="wing-l"
+            d="M-1 1 C-9 -12 -22 -14 -33 -5 C-22 -6 -11 -1 -2 4 Z"
           />
-        </h2>
+          <path
+            className="wing-r"
+            d="M1 1 C9 -12 22 -14 33 -5 C22 -6 11 -1 2 4 Z"
+          />
+        </g>
+      </g>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <MagneticButton>
-            <Link
-              href="/contact"
-              onMouseEnter={() => setState("book")}
-              onMouseLeave={() => setState("default")}
-              style={{
-                display: "inline-block",
-                padding: "16px 48px",
-                backgroundColor: "#232323",
-                color: "#F5F2ED",
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.72rem",
-                fontWeight: 400,
-                textDecoration: "none",
-                textTransform: "uppercase",
-                letterSpacing: "0.28em",
-                borderRadius: "2px",
-                border: "1px solid #232323",
-                transition: "background-color 0.3s ease, color 0.3s ease",
-              }}
-              className="prefooter-cta"
-            >
-              Book a Session →
-            </Link>
-          </MagneticButton>
-        </motion.div>
-      </section>
+      {/* Hero soaring bird 2 */}
+      <g className="bird-path-b" fill="#F4F2EC">
+        <g transform="translate(0, 62) scale(0.74)">
+          <ellipse cx="0" cy="2" rx="4.2" ry="1.6" />
+          <path
+            className="wing-l wing-slow"
+            d="M-1 1 C-9 -11 -21 -13 -31 -4 C-21 -5 -10 -1 -2 4 Z"
+          />
+          <path
+            className="wing-r wing-slow"
+            d="M1 1 C9 -11 21 -13 31 -4 C21 -5 10 -1 2 4 Z"
+          />
+        </g>
+      </g>
 
-      {/* ── MAIN FOOTER ── */}
-      <footer
-        data-theme="dark"
-        style={{
-          backgroundColor: "#232323",
-          padding: "100px 0 48px",
-        }}
+      {/* Hero soaring bird 3 */}
+      <g className="bird-path-c" fill="#F4F2EC">
+        <g transform="translate(0, 108) scale(0.62)">
+          <ellipse cx="0" cy="2" rx="4" ry="1.5" />
+          <path
+            className="wing-l"
+            d="M-1 1 C-8 -10 -19 -12 -29 -4 C-19 -5 -10 -1 -2 3.5 Z"
+          />
+          <path
+            className="wing-r"
+            d="M1 1 C8 -10 19 -12 29 -4 C19 -5 10 -1 2 3.5 Z"
+          />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+export default function Footer() {
+  return (
+    <footer className="bg-footer-sky">
+      <div
+        data-nav-theme="dark"
+        data-nav-hide="true"
+        className="mx-auto overflow-hidden bg-[#1C3048] text-[#F4F2EC] shadow-sm"
       >
-        <div
-          style={{
-            maxWidth: "1200px",
-            margin: "0 auto",
-            padding: "0 clamp(24px, 6vw, 80px)",
-          }}
-        >
-          {/* ── TOP: editorial quote ── */}
-          <div style={{ textAlign: "center" }}>
-            <p
-              style={{
-                fontFamily: "var(--font-playfair)",
-                fontStyle: "italic",
-                fontSize: "clamp(2rem, 3.5vw, 3.5rem)",
-                color: "#F5F2ED",
-                lineHeight: 1.2,
-                letterSpacing: "-0.02em",
-                whiteSpace: "pre-line",
-              }}
+        {/* Top directory in the open sky */}
+        <div className="studio-wrap pt-10 sm:pt-14 pb-8 sm:pb-10">
+          {/* Header Row: Real Crafteako Logo + Title + Tagline */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#F4F2EC]/30">
+            <Link
+              href="/"
+              className="flex items-center gap-3 text-[#F4F2EC] hover:opacity-85 transition-opacity"
             >
-              {"Every frame\ntells a story."}
+              <CrafteakoLogo className="w-8 h-8 sm:w-9 sm:h-9 block text-[#F4F2EC] shrink-0" />
+              <span className="font-serif text-[2rem] sm:text-[2.5rem] leading-none tracking-[-0.015em] font-normal">
+                Crafteako
+              </span>
+            </Link>
+
+            <p className="font-serif italic text-[14px] sm:text-[15px] text-[#F4F2EC]/80">
+              Photography &amp; film by Rijul
             </p>
           </div>
 
-          {/* ── MIDDLE: 3-column section ── */}
-          <div className="footer-cols" style={{ marginTop: "80px" }}>
-            {/* LEFT — Social links */}
-            <div>
-              <p
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.4em",
-                  color: "rgba(228, 225, 219, 0.4)",
-                  marginBottom: "16px",
-                }}
-              >
-                Follow
+          {/* 4-column hairline-divided directory */}
+          <div className="mt-7 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 text-[14px]">
+            {/* Column 1 */}
+            <div className="space-y-2">
+              <p className="font-serif italic text-[15px] text-[#F4F2EC]/80 mb-3">
+                Work
               </p>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                {SOCIAL_LINKS.map(({ label, href }) => (
-                  <MagneticButton key={label}>
-                    <Link
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onMouseEnter={() => setState("visit")}
-                      onMouseLeave={() => setState("default")}
-                      style={{
-                        fontFamily: "var(--font-inter)",
-                        fontSize: "0.85rem",
-                        color: "#E4E1DB",
-                        textDecoration: "none",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0px",
-                        transition: "gap 0.25s ease",
-                        position: "relative",
-                      }}
-                      className="footer-social-link"
-                    >
-                      <span
-                        className="footer-arrow"
-                        style={{
-                          display: "inline-block",
-                          opacity: 0,
-                          transform: "translateX(-8px)",
-                          transition: "opacity 0.25s ease, transform 0.25s ease",
-                          marginRight: "0px",
-                          fontSize: "0.75rem",
-                        }}
-                      >
-                        →
-                      </span>
-                      <span
-                        className="footer-link-label"
-                        style={{ transition: "transform 0.25s ease", display: "inline-block" }}
-                      >
-                        {label}
-                      </span>
-                    </Link>
-                  </MagneticButton>
-                ))}
-              </div>
-            </div>
-
-            {/* CENTER — Motto + logo */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "18px",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "var(--font-playfair)",
-                  fontStyle: "italic",
-                  fontSize: "0.85rem",
-                  color: "rgba(228, 225, 219, 0.7)",
-                  textAlign: "center",
-                }}
-              >
-                Every frame tells a story.
-              </p>
-
-              <MagneticButton>
-                <div
-                  onMouseEnter={() => setState("visit")}
-                  onMouseLeave={() => setState("default")}
-                  style={{ display: "inline-flex", alignItems: "center" }}
-                >
-                  <Image
-                    src="/logo-light.svg"
-                    alt="Crafteako"
-                    width={80}
-                    height={80}
-                    style={{ objectFit: "contain" }}
-                  />
+              {workLinks.map((item) => (
+                <div key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="sweep-link text-[#F4F2EC]/95 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
                 </div>
-              </MagneticButton>
+              ))}
             </div>
 
-            {/* RIGHT — Contact info */}
-            <div style={{ textAlign: "right" }}>
-              <p
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.6rem",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.4em",
-                  color: "rgba(228, 225, 219, 0.4)",
-                  marginBottom: "16px",
-                }}
-              >
-                Reach Out
+            {/* Column 2 */}
+            <div className="space-y-2 lg:border-l lg:border-[#F4F2EC]/18 lg:pl-7">
+              <p className="font-serif italic text-[15px] text-[#F4F2EC]/80 mb-3">
+                Albums
               </p>
+              {ALBUM_LINKS.map((item) => (
+                <div key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="sweep-link text-[#F4F2EC]/95 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </div>
+              ))}
+            </div>
 
-              <p
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.85rem",
-                  color: "#E4E1DB",
-                  marginBottom: "8px",
-                }}
-              >
-                hello@crafteako.com
+            {/* Column 3 */}
+            <div className="space-y-2 lg:border-l lg:border-[#F4F2EC]/18 lg:pl-7">
+              <p className="font-serif italic text-[15px] text-[#F4F2EC]/80 mb-3">
+                Studio
               </p>
-              <p
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.75rem",
-                  color: "rgba(228, 225, 219, 0.45)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Available for inquiries,<br />bookings, or just to say hi.
+              {STUDIO_LINKS.map((item) => (
+                <div key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="sweep-link text-[#F4F2EC]/95 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </div>
+              ))}
+            </div>
+
+            {/* Column 4 */}
+            <div className="space-y-2 lg:border-l lg:border-[#F4F2EC]/18 lg:pl-7">
+              <p className="font-serif italic text-[15px] text-[#F4F2EC]/80 mb-3">
+                Write
+              </p>
+              <div>
+                <a
+                  href="mailto:hello@crafteako.com"
+                  className="sweep-link text-[#F4F2EC]/95 hover:text-white"
+                >
+                  hello@crafteako.com
+                </a>
+              </div>
+              <p className="text-[#F4F2EC]/85">Lawrence &amp; Kansas City</p>
+              <div className="flex flex-wrap items-center gap-4 pt-0.5 text-[13px] text-[#F4F2EC]/80">
+                <a
+                  href="https://instagram.com/crafteako"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sweep-link hover:text-white"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://youtube.com/@crafteako"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sweep-link hover:text-white"
+                >
+                  YouTube
+                </a>
+                <a
+                  href="https://tiktok.com/@crafteako"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sweep-link hover:text-white"
+                >
+                  TikTok
+                </a>
+              </div>
+              <p className="font-serif italic text-[13px] text-[#F4F2EC]/65 pt-2">
+                Available for travel.
               </p>
             </div>
-          </div>
-
-          {/* ── BOTTOM bar ── */}
-          <div
-            style={{
-              marginTop: "80px",
-              borderTop: "1px solid rgba(228, 225, 219, 0.08)",
-              paddingTop: "32px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "12px",
-            }}
-          >
-            <p
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.65rem",
-                color: "rgba(228, 225, 219, 0.25)",
-              }}
-            >
-              © 2026 Crafteako. All rights reserved.
-            </p>
-            <p
-              style={{
-                fontFamily: "var(--font-playfair)",
-                fontStyle: "italic",
-                fontSize: "0.75rem",
-                color: "rgba(228, 225, 219, 0.25)",
-              }}
-            >
-              Made with intention.
-            </p>
           </div>
         </div>
 
-        {/* Scoped styles */}
-        <style>{`
-          .footer-cols {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: start;
-            gap: 40px;
-          }
-          .footer-social-link:hover .footer-arrow {
-            opacity: 1 !important;
-            transform: translateX(0) !important;
-            margin-right: 6px !important;
-          }
-          .footer-social-link:hover .footer-link-label {
-            transform: translateX(4px);
-          }
-          .prefooter-cta:hover {
-            background-color: transparent !important;
-            color: #232323 !important;
-          }
-          @media (max-width: 767px) {
-            .footer-cols {
-              grid-template-columns: 1fr;
-              gap: 40px;
-            }
-            .footer-cols > div:last-child {
-              text-align: left;
-            }
-          }
-        `}</style>
-      </footer>
-    </>
+        {/* Open Sky Flying Zone + Engraved Kansas Flint Hills & Campanile Horizon */}
+        <div className="relative w-full pt-20 sm:pt-28 overflow-hidden">
+          <AnimatedPrairieBirds />
+
+          <div className="relative w-full">
+            {/* Soft top fade ensures zero seam between solid #1C3048 sky and etched clouds */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1C3048] via-[#1C3048]/35 to-transparent z-[1]"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/kansas-footer-etching.jpg"
+              loading="lazy"
+              alt="Engraved illustration of the Kansas Flint Hills and Lawrence prairie horizon"
+              className="w-full h-auto block select-none"
+            />
+            <div className="absolute right-4 sm:right-8 bottom-3 sm:bottom-4 z-10 px-2.5 py-1 rounded bg-[#1C3048]/75 backdrop-blur-[2px]">
+              <p className="text-[11px] tracking-wide text-[#F4F2EC]/85">
+                © {new Date().getFullYear()} Crafteako
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -1,122 +1,41 @@
 # Crafteako
 
-A cinematic, editorial photography portfolio I built to showcase stories with motion, mood, and detail.
+Rijul Poudel’s photography and film portfolio. The site uses Next.js, React and TypeScript. It serves photographs from `public/` and Cloudinary, streams films from YouTube and sends inquiries through Web3Forms.
 
-This project is personal to me: every section is designed to feel intentional, from the custom cursor behavior to the album storytelling flow. It highlights graduation sessions, portraits, and events with a luxury visual language and a smooth interactive experience.
+## Local setup
 
-## What This Site Includes
+Run `npm ci` from the directory that contains `package.json`. Create an untracked `.env.local` file with the public settings for the site.
 
-- A full-screen animated preloader shown once per session.
-- A signature custom cursor system with:
-  - trailing dots
-  - velocity stretch
-  - context-aware labels (`view`, `book`, `visit`, `drag`, `play`)
-- Magnetic hover interaction for links and key actions.
-- Scroll-pinned project showcase with GSAP `ScrollTrigger` and image crossfades.
-- Dynamic album pages using route params (`/albums/[id]`).
-- Lightbox-ready gallery interaction with keyboard navigation.
-- Contact page integrated with Web3Forms.
-- Cloudinary image delivery via `next-cloudinary`.
-- Responsive design for desktop and mobile.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary account for remote photos and link previews |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Web3Forms access key for the inquiry form |
+| `NEXT_PUBLIC_SITE_URL` | Public origin for canonical links, previews and the sitemap. Defaults to `https://www.crafteako.com` |
 
-## Tech Stack
+Run `npm run dev` and open the address printed in the terminal. Restart the server after changing these settings. The browser can read all three values. Keep private credentials out of them.
 
-- Next.js (App Router)
-- React + TypeScript
-- Tailwind CSS v4
-- Framer Motion
-- GSAP + ScrollTrigger
-- next-cloudinary
+## Edit the work
 
-## Project Structure
+- **Albums.** Add a project to [data/projects.ts](data/projects.ts) with a unique ID, cover, description and ordered photos. Give each photo dimensions and alt text. Use a path starting with `/` for a local file or a Cloudinary public ID for a remote photo. If you rename a project, keep the old ID in `aliases`.
+- **Stories.** Add chapters under that ID in [data/stories.ts](data/stories.ts). Each row holds one photo or a pair. For example, `[[14, 15], [16]]` puts frames 14 and 15 together, then displays frame 16 on its own. An album without chapters opens in Gallery view.
+- **Homepage.** Choose the album order and photos in [StudioCover.tsx](components/home/StudioCover.tsx). The first entry starts in the center. Omit `frame` to use an album’s cover. Each print opens the album. Edit the introduction in [StatementBio.tsx](components/home/StatementBio.tsx).
+- **Services.** Edit the veil and family photos in [Weddings](app/weddings/page.tsx), the interactive sequence in [Proposals](app/proposals/page.tsx), and the staggered columns in [PortraitWall.tsx](app/graduations/PortraitWall.tsx). The original `/?work=` links for those three services redirect to their pages.
+- **Explore.** Edit `leads` in [app/portfolio/page.tsx](app/portfolio/page.tsx) to choose the opening photos. The wall mixes in the remaining photos from each album.
+- **Films.** Add credits, artwork, YouTube links and a start time in seconds to [data/films.ts](data/films.ts). [DirectorReel.tsx](components/DirectorReel.tsx) plays 18 seconds from each film in list order.
+- **Bookings.** Update graduation prices and deliverables in [data/packages.ts](data/packages.ts). Edit session prompts and booking actions in [data/sessions.ts](data/sessions.ts). The old `/new-grads-2026` URL redirects to `/graduations`.
 
-```text
-app/
-	page.tsx                # Home page (hero, showcase, vision, footer)
-	contact/page.tsx        # Contact form + Web3Forms submission
-	albums/[id]/page.tsx    # Dynamic album detail pages
-	layout.tsx              # Global fonts, preloader, cursor, navbar
+Frame numbers start at 1 and follow the order of `albumImages`. A shared link such as `/albums/asem-himal?frame=14` points to the photo in that position. Append new frames to preserve shared links. If you reorder an album, check its story, homepage print, service page and Explore selections.
 
-components/
-	CustomCursor.tsx
-	Preloader.tsx
-	Navbar.tsx
-	HeroSection.tsx
-	ProjectShowcase.tsx
-	VisionSection.tsx
-	Footer.tsx
-	ui/MagneticButton.tsx
+## Check a release
 
-data/
-	projects.ts             # Portfolio content source
-
-lib/
-	cursorContext.tsx
-	gsap.ts
+```sh
+npm run lint
+npx tsc --noEmit --incremental false
+npm run build
+npm run start
 ```
 
-## Getting Started
-
-### 1. Install dependencies
-
-```bash
-npm install
-```
-
-### 2. Create environment variables
-
-Create a `.env.local` file in the project root:
-
-```bash
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
-```
-
-### 3. Run locally
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Available Scripts
-
-```bash
-npm run dev      # Start local dev server
-npm run build    # Create production build
-npm run start    # Run production server
-npm run lint     # Run ESLint
-```
-
-## Content Editing
-
-Most portfolio content is data-driven.
-
-- Edit `data/projects.ts` to update names, descriptions, venues, image IDs, and alt text.
-- Add a new album by adding a new project object with a unique `id`.
-- Album pages are automatically routed by `id` at `/albums/{id}`.
-
-## Design Notes
-
-The visual direction is based on a cream and charcoal palette with serif-led editorial typography:
-
-- `--cream: #F5F2ED`
-- `--dark: #232323`
-- `--cream-dark: #E4E1DB`
-
-Fonts are loaded with `next/font` and applied globally in `app/layout.tsx`.
-
-## Deployment
-
-This app can be deployed on Vercel or any platform that supports Next.js.
-
-For Vercel:
-
-1. Import the repository.
-2. Add the same environment variables from `.env.local`.
-3. Deploy.
-
-## Final Note
-
-Crafteako is more than a portfolio site for me. It is a creative system I can keep evolving as my work grows.
+- Check the homepage on a narrow phone and a desktop. Open a story, switch to Gallery and try the viewer with swipe, arrow keys and Escape.
+- Open a shared photo link in a fresh tab and verify its image. Check the public domain in `/sitemap.xml`.
+- Play the reel and open each full film. Check that reduced motion disables automatic previews.
+- Follow a graduation package link and confirm the form selects it. For local submission tests, intercept the Web3Forms request to avoid sending a real inquiry.

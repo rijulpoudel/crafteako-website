@@ -1,34 +1,37 @@
-import GradHero from "@/components/home/GradHero";
-import NameMarquee from "@/components/home/NameMarquee";
-import PhotoBento from "@/components/home/PhotoBento";
-import GradPackages from "@/components/home/GradPackages";
-import HowItWorks from "@/components/home/HowItWorks";
-import GradCTA from "@/components/home/GradCTA";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { pageMetadata } from "@/data/site";
+import Navbar from "@/components/Navbar";
+import StudioCover from "@/components/home/StudioCover";
+import StatementBio from "@/components/home/StatementBio";
 import Footer from "@/components/Footer";
 
-export default function Home() {
+type Props = { searchParams: Promise<{ work?: string }> };
+
+export const metadata = pageMetadata(
+  "Crafteako | Photography & film by Rijul Poudel",
+  "Weddings, proposals, graduations and music videos by Rijul Poudel in Lawrence and Kansas City.",
+  "/", "/about-me.jpg",
+);
+
+export default async function Home({ searchParams }: Props) {
+  const { work } = await searchParams;
+  if (work === "weddings" || work === "proposals" || work === "graduations") redirect(`/${work}`);
+
   return (
-    <main>
-      {/* 1. Hero — split-screen, bold editorial, speaks directly to grads */}
-      <GradHero />
-
-      {/* 2. Name marquee — infinite scroll of real grad names + "Your Name" */}
-      <NameMarquee />
-
-      {/* 3. Bento photo grid — shows range and quality of work */}
-      <PhotoBento />
-
-      {/* 4. Packages — clear, transparent pricing (grads are price-conscious) */}
-      <GradPackages />
-
-      {/* 5. How it works + stats — reassurance and social proof */}
-      <HowItWorks />
-
-      {/* 6. Full-bleed parallax CTA — urgency + emotional close */}
-      <GradCTA />
-
-      {/* 7. Footer */}
+    <>
+      <Navbar home />
+      <main>
+        <StudioCover />
+        <StatementBio />
+        <div id="rates" className="bg-warm-stone">
+          <div className="studio-wrap py-12 flex flex-wrap gap-4 items-center justify-between">
+            <h2 className="font-serif text-3xl md:text-4xl">Graduating at KU?</h2>
+            <Link href="/graduations" className="story-link">Explore graduation packages →</Link>
+          </div>
+        </div>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

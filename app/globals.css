@@ -2,134 +2,306 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
-  --cream: #f5f2ed;
-  --dark: #232323;
-  --cream-dark: #e4e1db;
-  --white: #ffffff;
+  --paper: #fbf9f4;
+  --edge: clamp(16px, 3.6vw, 76px);
+  --gallery-white: #ffffff;
+  --warm-stone: #f6f4f0;
+  --footer-sky: #1c3048;
+  --brand-slate: #344d66;
+  --pure-ink: #141413;
+  --graphite: #5b5a55;
+  --hairline: #e5e2db;
+  --terracotta: #b34e3c;
 
-  /* ─── Easing Token System ─── */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* ─── Tailwind theme bridge ──────────────────────────────────── */
+/* ─── Tailwind v4 Theme Bridge ──────────────────────────────── */
 @theme inline {
-  --color-cream: var(--cream);
-  --color-dark: var(--dark);
-  --color-cream-dark: var(--cream-dark);
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-inter);
+  --color-gallery-white: var(--gallery-white);
+  --color-warm-stone: var(--warm-stone);
+  --color-footer-sky: var(--footer-sky);
+  --color-brand-slate: var(--brand-slate);
+  --color-pure-ink: var(--pure-ink);
+  --color-graphite: var(--graphite);
+  --color-hairline: var(--hairline);
+  --color-terracotta: var(--terracotta);
+
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-editorial: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-geo: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
-/* ─── Base reset ─────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  /* Hide native cursor site-wide — custom cursor takes over */
-  cursor: none !important;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background-color: var(--cream);
-  color: var(--dark);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* ─── Scrollbar hiding ───────────────────────────────────────── */
-::-webkit-scrollbar {
-  display: none;
-}
-
-html {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE / Edge */
-}
-
-/* ─── Hide custom cursor elements on mobile (< 768px) ───────── */
-@media (max-width: 767px) {
-  .custom-cursor,
-  .cursor-trail-dot {
-    display: none !important;
+/* ─── Base Styles ───────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-padding-top: 112px;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--gallery-white);
+    color: var(--pure-ink);
   }
 
-  /* Restore native cursor on mobile */
-  *,
-  *::before,
-  *::after {
-    cursor: auto !important;
+  body {
+    background-color: var(--gallery-white);
+    color: var(--pure-ink);
+    font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
-  a,
-  button,
-  [role="button"] {
-    cursor: pointer !important;
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-slate);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--footer-sky);
+    color: var(--gallery-white);
   }
 }
 
-/* ─── Utility: smooth image rendering ───────────────────────── */
-img {
-  display: block;
-  max-width: 100%;
+/* ─── Subtle Motion Utilities ───────────────────────────────── */
+.sweep-link {
+  position: relative;
+  display: inline-block;
 }
 
-/* ─── Hero background image — shift right on mobile so face stays visible ── */
-@media (max-width: 767px) {
-  .hero-bg {
-    object-position: 70% center !important;
-  }
-}
-
-/* ─── Scattered preview photos in ProjectShowcase — desktop only ─────── */
-@media (min-width: 1024px) {
-  .scattered-photo {
-    display: block !important;
-  }
-}
-
-/* ─── Focus visible outline — elegant inset ring ────────────── */
-:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--dark);
-  border-radius: 2px;
-}
-
-/* ─── Selection styling ──────────────────────────────────────── */
-::selection {
-  background-color: var(--dark);
-  color: var(--cream);
-}
-
-/* ─── Film Grain Texture Overlay ─────────────────────────────── */
-/* Fixed noise layer simulates analog grain — the mark of luxury editorial design */
-html::after {
+.sweep-link::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9990; /* above content + lightbox, below cursor (9997) + preloader (9999) */
-  opacity: 0.038;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 250px 250px;
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out);
 }
 
-/* ─── Image hover colour-grade shift ─────────────────────────── */
-/* Apply class .img-grade to portfolio / album images for a "comes alive" effect */
-.img-grade {
-  transition: filter 0.65s var(--ease-out);
+.sweep-link:hover::after,
+.sweep-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
-.img-grade:hover {
-  filter: saturate(1.14) contrast(1.05);
+
+.frame-zoom {
+  overflow: hidden;
 }
+
+.frame-zoom img {
+  transition: transform 0.75s var(--ease-out);
+}
+
+.frame-zoom:hover img {
+  transform: scale(1.03);
+}
+
+/* ─── Kansas Footer Ambient Bird Animations ─────────────────── */
+@keyframes bird-glide-a {
+  0% {
+    transform: translate(-120px, 14px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate(540px, -16px);
+    opacity: 0.92;
+  }
+  92% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(1260px, 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-glide-b {
+  0% {
+    transform: translate(-180px, -4px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  52% {
+    transform: translate(520px, 18px);
+    opacity: 0.88;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(1280px, -12px);
+    opacity: 0;
+  }
+}
+
+@keyframes flock-drift {
+  0% {
+    transform: translate(-160px, 6px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(780px, -14px);
+    opacity: 0;
+  }
+}
+
+@keyframes wing-flap-left {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  42% {
+    transform: rotate(22deg);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes wing-flap-right {
+  0%, 100% {
+    transform: rotate(18deg);
+  }
+  42% {
+    transform: rotate(-22deg);
+  }
+  65% {
+    transform: rotate(-4deg);
+  }
+}
+
+.bird-path-a {
+  animation: bird-glide-a 16s linear infinite;
+}
+
+.bird-path-b {
+  animation: bird-glide-b 19s linear -7s infinite;
+}
+
+.bird-path-c {
+  animation: bird-glide-a 22s linear -12s infinite;
+}
+
+.flock-path {
+  animation: flock-drift 24s linear -4s infinite;
+}
+
+.wing-l {
+  transform-origin: 0px 0px;
+  animation: wing-flap-left 1.35s ease-in-out infinite;
+}
+
+.wing-r {
+  transform-origin: 0px 0px;
+  animation: wing-flap-right 1.35s ease-in-out infinite;
+}
+
+.wing-slow {
+  animation-duration: 1.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird-path-a,
+  .bird-path-b,
+  .bird-path-c,
+  .flock-path,
+  .wing-l,
+  .wing-r {
+    animation: none;
+  }
+}
+
+.studio-wrap {
+  width: min(92%, 1320px);
+  margin-inline: auto;
+}
+
+.contact-page {
+  padding-block: clamp(2rem, 4vw, 5rem) clamp(4rem, 8vw, 9rem);
+}
+
+.eyebrow {
+  font-size: clamp(.7rem, .88vw, .825rem);
+  letter-spacing: .125em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--brand-slate);
+}
+
+.display-title {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: clamp(2.55rem, 5.4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  margin-top: .85rem;
+  text-wrap: balance;
+}
+
+.display-title em { color: var(--brand-slate); }
+
+.ink-button, .story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 44px;
+  font-size: .94rem;
+  font-weight: 500;
+  transition: background-color .22s, color .22s;
+}
+
+.ink-button {
+  padding: .7rem 1.4rem;
+  border-radius: 99px;
+  color: white;
+  background: var(--footer-sky);
+  cursor: pointer;
+}
+
+.ink-button:hover { background: var(--brand-slate); }
+.ink-button:disabled { cursor: wait; opacity: .65; }
+.story-link { border-bottom: 1px solid currentColor; color: var(--footer-sky); }
+.story-link:hover { color: var(--terracotta); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .frame-zoom:hover img { transform: none; }
+}
+
+html:has(dialog[open]) { overflow: hidden; }
+.theater {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: #111821;
+  color: white;
+}
+.theater::backdrop { background: #111821; }
+.theater :focus-visible { outline-color: white; }
+
+.theater[open] { display: flex; align-items: safe center; justify-content: center; }
