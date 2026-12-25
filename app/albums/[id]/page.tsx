@@ -3,6 +3,7 @@ import { pageMetadata } from "@/data/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import AlbumShare from "@/components/AlbumShare";
 import Footer from "@/components/Footer";
 import { findProjectById, projects } from "@/data/projects";
 import { inquiryHref, sessions } from "@/data/sessions";
@@ -33,7 +34,7 @@ export default async function AlbumPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Navbar active={project.type} />
+      <Navbar active={project.type} albumAction={<AlbumShare id={project.id} title={project.displayTitle} />} />
       <main>
         <Album project={project} chapters={stories[project.id]} initialFrame={number || 0} />
         <section className="bg-warm-stone text-center px-5 py-16">

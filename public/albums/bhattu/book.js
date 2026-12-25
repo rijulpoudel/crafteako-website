@@ -1,5 +1,6 @@
 import { mediaSizes } from './media.js'
 import { rolls, cues } from './roll.js'
+import { shareAlbum } from '../../album-share.js'
 
 const one = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -8,6 +9,10 @@ const viewer = one('#viewer')
 const stage = one('#stage')
 const roll = one('#roll')
 const contents = one('#contents')
+const albumUrl = one('link[rel="canonical"]').href
+all('.album-share').forEach(button => {
+  button.onclick = () => shareAlbum('For Bhattu, from all of us', albumUrl)
+})
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const catalog = new Map()
 const pad = n => String(n).padStart(2, '0')
@@ -222,6 +227,7 @@ viewer.addEventListener('close', () => {
 one('#viewer .prev').onclick = () => display(index-1)
 one('#viewer .next').onclick = () => display(index+1)
 document.addEventListener('keydown', event => {
+  if (event.target.closest('.album-share-dialog')) return
   if (event.key === 'Escape' && contents.open) {
     contents.open = false
     contents.querySelector('summary').focus()

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { AlbumImage } from "@/data/projects";
 import StudioImage from "./StudioImage";
+import AlbumShare from "./AlbumShare";
 import Dialog from "./Dialog";
 import styles from "./viewer.module.css";
 
@@ -56,6 +57,7 @@ export default function PhotoViewer({ frames, index, select, archive = false }: 
           <div>
             {archive ? <Link href={`/albums/${frame.albumId}`}>{frame.title} ↗</Link> : frame.title}
           </div>
+          {!archive && <AlbumShare id={frame.albumId} title={frame.title} />}
           <button type="button" onClick={() => select(null)}>Close <span aria-hidden="true">×</span></button>
         </div>
         <div className={styles.stage}
@@ -76,12 +78,12 @@ export default function PhotoViewer({ frames, index, select, archive = false }: 
             sizes="100vw" className="object-contain" />
         </div>
         <div className={styles.bar}>
-          <button type="button" onClick={() => step(-1)} aria-label="Previous image">←</button>
+          <button type="button" className={styles.step} onClick={() => step(-1)} aria-label="Previous image">←</button>
           <span className="tabular-nums" aria-live="polite">
             {index + 1} / {frames.length}<span className="sr-only"> · {frame.alt}</span>
           </span>
-          <button type="button" onClick={share} aria-live="polite">{notice || "Share"}</button>
-          <button type="button" onClick={() => step(1)} aria-label="Next image">→</button>
+          <button type="button" onClick={share} aria-live="polite">{notice || "Share photo"}</button>
+          <button type="button" className={styles.step} onClick={() => step(1)} aria-label="Next image">→</button>
         </div>
         {manualLink && <input className="p-2 bg-white text-pure-ink" aria-label="Photo link" value={manualLink}
           readOnly onFocus={e => e.target.select()} />}

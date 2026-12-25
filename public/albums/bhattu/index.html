@@ -18,6 +18,7 @@
   <link rel="icon" href="/albums/bhattu/flower.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="/albums/bhattu/previews/c9960.jpg">
   <link rel="stylesheet" href="/albums/bhattu/book.css">
+  <link rel="stylesheet" href="/album-share.css">
   <link rel="modulepreload" href="/albums/bhattu/media.js">
   <link rel="modulepreload" href="/albums/bhattu/roll.js">
   <script type="module" src="/albums/bhattu/book.js"></script>
@@ -25,6 +26,9 @@
 <body id="cover">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <symbol id="share" viewBox="0 0 24 24">
+        <path d="M12 15V2m-5 5 5-5 5 5M6 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
       <symbol id="grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></g></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -57,7 +61,8 @@
             <a href="/portfolio?view=albums" class="studio">All Crafteako albums ↗</a>
           </div>
         </details>
-        <button data-gallery="all" class="pill"><svg aria-hidden="true"><use href="#grid"/></svg>All photos</button>
+        <button type="button" class="album-share" aria-label="Share album" title="Share album"><svg aria-hidden="true"><use href="#share"/></svg><span>Share<span> album</span></span></button>
+        <button data-gallery="all" class="pill" aria-label="All photos" title="All photos"><svg aria-hidden="true"><use href="#grid"/></svg><span>All photos</span></button>
       </div>
     </nav>
     <div id="progress"></div>
@@ -294,7 +299,11 @@
   </footer>
   <dialog id="gallery" aria-labelledby="gallery-title">
     <div class="gallery-top">
-      <div class="gallery-line"><h2 id="gallery-title">The whole weekend</h2><button class="round dismiss" aria-label="Close gallery" autofocus><svg><use href="#cross"/></svg></button></div>
+      <div class="gallery-line">
+        <h2 id="gallery-title">The whole weekend</h2>
+        <button type="button" class="album-share" aria-label="Share album" title="Share album"><svg aria-hidden="true"><use href="#share"/></svg><span>Share<span> album</span></span></button>
+        <button class="round dismiss" aria-label="Close gallery" autofocus><svg><use href="#cross"/></svg></button>
+      </div>
       <div class="filters" role="group" aria-label="Filter photos">
         <button data-filter="all">Everything</button><button data-filter="portraits">Portraits</button>
         <button data-filter="friends">Family &amp; friends</button><button data-filter="camera">Rijul’s camera</button>
@@ -307,6 +316,7 @@
     <div class="view-shell">
       <div class="tools"><span id="counter" aria-live="polite"></span>
         <button id="angle" hidden><svg><use href="#turn"/></svg><span>Behind the shot</span></button>
+        <button type="button" class="album-share" aria-label="Share album" title="Share album"><svg aria-hidden="true"><use href="#share"/></svg><span>Share<span> album</span></span></button>
         <a id="save" download aria-label="Download this file"><svg viewBox="0 0 24 24"><path d="M12 2v13m6-6-6 6-6-6M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Save</span></a>
         <button class="round dismiss" aria-label="Close viewer" autofocus><svg><use href="#cross"/></svg></button>
       </div>

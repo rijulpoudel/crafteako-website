@@ -1,19 +1,21 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { CrafteakoLogo } from "./BrandMarks";
 import { inquiryHref, workLinks, type Session } from "@/data/sessions";
 import styles from "./navbar.module.css";
 
-export default function Navbar({ active, contact = false, home = false, albums = false }: {
+export default function Navbar({ active, contact = false, home = false, albums = false, albumAction }: {
   active?: Session;
   contact?: boolean;
   home?: boolean;
   albums?: boolean;
+  albumAction?: ReactNode;
 }) {
   return (
-    <header className={styles.header} data-home={home || undefined}>
+    <header className={styles.header} data-home={home || undefined} data-album={albumAction ? true : undefined}>
       <Link href="/" aria-label="Crafteako home" className={styles.brand}>
         <CrafteakoLogo aria-hidden className={styles.logo} />
-        {!home && "Crafteako"}
+        {!home && <span>Crafteako</span>}
       </Link>
       <nav aria-label="Featured work">
         <Link href="/" aria-current={home ? "page" : undefined}>Home</Link>
@@ -35,6 +37,7 @@ export default function Navbar({ active, contact = false, home = false, albums =
           </svg>
           Albums
         </Link>
+        {albumAction}
         <Link className={`ink-button ${styles.ask}`} href={contact ? "/portfolio" : inquiryHref(active)}>
           {contact ? "Explore" : "Inquire"} <span aria-hidden="true">↗</span>
         </Link>

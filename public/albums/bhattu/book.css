@@ -236,7 +236,8 @@ dialog::backdrop{background:#0c1612b8}
 #gallery{background:var(--cream);color:var(--ink);--edge:max(3vw,(100vw - 1580px)/2)}
 .gallery-top{position:sticky;top:0;z-index:2;background:var(--cream);padding:max(18px,env(safe-area-inset-top)) var(--edge) 14px;border-bottom:1px solid var(--rule)}
 .gallery-line{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.gallery-line h2{font-size:clamp(32px,3.3vw,50px)}
+.gallery-line h2{font-size:clamp(32px,3.3vw,50px);margin-right:auto}
+.gallery-line .round{flex:none}
 .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .filters button{font-size:14px;font-weight:520;border-radius:100px;border:1px solid var(--rule);min-height:39px;padding:5px 16px;white-space:nowrap}
 .filters [aria-pressed=true]{background:var(--ink);color:var(--cream)}
@@ -280,6 +281,7 @@ dialog::backdrop{background:#0c1612b8}
 }
 @media(max-width:1050px){
   :root{--top:74px;--side:5vw}
+  nav{display:flex}
   .cover{min-height:min(75vw,760px)}
   .duo,.party .duo,.race{gap:6%;grid-template-columns:1fr 1fr}
   .friday .copy p,.race p,.party .copy p,.bowl p,.sunday-photos p{font-size:16px}
@@ -294,7 +296,6 @@ dialog::backdrop{background:#0c1612b8}
 }
 @media(max-width:780px){
   :root{--top:67px;--side:6vw;--space:76px}
-  nav{display:flex}
   .brand{font-size:26px}
   .brand img{width:31px;height:39px}
   .pill,summary,.start{font-size:13px}
@@ -406,20 +407,23 @@ dialog::backdrop{background:#0c1612b8}
   #caption{font-size:17px}
   .view-bottom{min-height:88px}
 }
-@media(max-width:650px){
+@media(max-width:745px){
   .studio-home{justify-content:center;margin-left:-6px;font-size:34px}
   .studio-home span{display:none}
   .brand{margin-right:auto}
 }
+@media(max-width:585px){
+  .brand img{display:none}
+  .nav-end{gap:8px}
+}
 @media(max-width:520px){
   :root{--top:62px;--side:5vw}
-  .nav-end{gap:10px}
+  .nav-end{gap:6px}
   .brand{font-size:24px}
-  .brand img{width:27px}
   .nav-end .pill{height:38px;padding:0 10px;gap:6px}
   .nav-end .pill svg{width:15px}
   summary{gap:.32em}
-  .menu{right:-75px}
+  .menu{right:-90px}
   .batch{--target:36vw}
   .filters{gap:5px}
   .filters button{font-size:12px;padding:4px 9px}
@@ -432,21 +436,33 @@ dialog::backdrop{background:#0c1612b8}
   #save span{display:none}
   #angle svg{width:17px}
 }
-@media(max-width:440px){
-  .brand img{display:none}
+@media(max-width:480px){
   .nav-end .pill svg{display:none}
+  .tools{gap:4px}
+}
+@media(max-width:414px){
+  .brand svg{display:none}
+  nav{gap:4px}
+  .nav-end{gap:2px}
+  .nav-end .pill{padding-inline:8px}
 }
 @media(max-width:374px){
   .brand{font-size:21px}
-  .brand svg{display:none}
   summary,.nav-end .pill{font-size:12px}
   .intro span{font-size:12px}
   .ticket-main{padding-inline:15px}
   .strip-nav span{font-size:21px}
   .eventually{margin-left:49%}
-  .nav-end{gap:8px}
-  .nav-end .pill{padding:0 9px}
+  .gallery-line h2{font-size:7.6vw}
+  .nav-end .pill{width:40px;padding:0}
+  .nav-end .pill span{display:none}
+  .nav-end .pill svg{display:block;height:16px}
+  .menu{right:-84px}
   #angle{font-size:12px;gap:4px}
+}
+@media(max-width:355px){
+  #angle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #angle{justify-content:center;min-width:44px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -16,7 +16,7 @@
   gap: .5rem;
   padding: .45rem clamp(12px, 4vw, 65px);
 }
-.bar:first-child div { font: 400 clamp(18px, 2vw, 26px) var(--font-newsreader), Georgia, serif; }
+.bar:first-child div { margin-right: auto; font: 400 clamp(18px, 2vw, 26px) var(--font-newsreader), Georgia, serif; }
 .bar button, .bar a {
   display: inline-flex;
   min-height: 44px;
@@ -26,6 +26,11 @@
   padding-inline: 10px;
   cursor: pointer;
 }
-.bar button[aria-label] { border-radius: 50%; border: 1px solid #ffffff60; min-width: 44px; font-size: 1.15rem; }
-.bar button span { font-size: 1.25rem; }
+.bar .step { border-radius: 50%; border: 1px solid #ffffff60; min-width: 44px; font-size: 1.15rem; }
+.bar button span[aria-hidden] { font-size: 1.25rem; }
+.bar button { white-space: nowrap; }
+@media (max-width: 380px) {
+  .bar { gap: .25rem; }
+  .bar button { padding-inline: 4px; }
+}
 .bar button:hover, .bar a:hover { color: #d3dfef; background: #ffffff15; }
