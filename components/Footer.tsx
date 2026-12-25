@@ -3,6 +3,7 @@ import { CrafteakoLogo } from "@/components/BrandMarks";
 import { workLinks } from "@/data/sessions";
 
 const ALBUM_LINKS = [
+  { label: "For Bhattu", href: "/albums/bhattu" },
   { label: "Asem & Himal", href: "/albums/asem-himal" },
   { label: "Claire & Daniel", href: "/albums/claire-daniel" },
   { label: "Samantha & Rob", href: "/albums/samantha-rob" },

@@ -10,7 +10,7 @@ import styles from "./viewer.module.css";
 export type Frame = AlbumImage & { albumId: string; title: string; number: number };
 
 export function framePath(frame: Frame) {
-  return `/albums/${frame.albumId}?frame=${frame.number}`;
+  return `/albums/${frame.albumId}?frame=${frame.shareId ?? frame.number}`;
 }
 
 export default function PhotoViewer({ frames, index, select, archive = false }: {

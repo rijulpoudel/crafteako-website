@@ -14,7 +14,7 @@ const SESSION_STEPS = [
   {
     num: "02",
     title: "Your campus spots",
-    body: "Tell me the KU spots that mattered during your time here, or let me map a route around the best afternoon light.",
+    body: "Tell me which places on campus mean the most to you, or let me map a route around the best afternoon light.",
   },
   {
     num: "03",
@@ -25,9 +25,9 @@ const SESSION_STEPS = [
 
 export const metadata = pageMetadata(
   "Graduation photography & packages | Crafteako",
-  "Explore solo and group graduation portraits at the University of Kansas. Compare session lengths, rates and delivery times.",
+  "Explore graduation portraits at the University of Kansas and Washington University in St. Louis. Compare KU session lengths, rates and delivery times.",
   "/graduations",
-  "crafteako/projects/xavier/cover",
+  "/albums/bhattu/previews/c9895.jpg",
 );
 
 export default function GraduationsPage() {

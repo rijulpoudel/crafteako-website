@@ -4,6 +4,7 @@ import styles from "./cover.module.css";
 
 // Starting at the front print and working to the right. Omit frame to use the album cover.
 const selections: { id: string; frame?: number; position?: string }[] = [
+  { id: "bhattu", frame: 1, position: "50% 19%" },
   { id: "claire-daniel", frame: 6, position: "34% 50%" },
   { id: "xavier", frame: 4, position: "86% 50%" },
   { id: "samantha-rob", frame: 8, position: "70% 50%" },
@@ -20,7 +21,7 @@ const prints = selections.map(({ id, frame, position }) => {
   const photo = frame ? project.albumImages[frame - 1] : null;
   return {
     id,
-    name: project.displayTitle,
+    name: project.shortTitle ?? project.displayTitle,
     image: photo?.src ?? project.coverImage,
     alt: photo?.alt ?? project.displayTitle,
     position: position ?? project.coverPosition ?? "center",

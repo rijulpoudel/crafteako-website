@@ -26,6 +26,8 @@ Run `npm run dev` and open the address printed in the terminal. Restart the serv
 
 Frame numbers start at 1 and follow the order of `albumImages`. A shared link such as `/albums/asem-himal?frame=14` points to the photo in that position. Append new frames to preserve shared links. If you reorder an album, check its story, homepage print, service page and Explore selections.
 
+Bhattu’s graduation album has a separate layout in [public/albums/bhattu](public/albums/bhattu). The website features a selection of the camera photos from this album. A shared photo link uses the same ID as the weekend gallery, for example `/albums/bhattu?frame=c9736`. The former `/for/bhattu` address redirects to the public album.
+
 ## Check a release
 
 ```sh

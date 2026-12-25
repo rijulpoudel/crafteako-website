@@ -4,6 +4,7 @@ export interface AlbumImage {
   height: number;
   alt: string;
   objectPosition?: string;
+  shareId?: string;
 }
 
 export type ProjectCategory =
@@ -18,6 +19,7 @@ export interface Project {
   firstName: string;
   lastName: string;
   displayTitle: string;
+  shortTitle?: string;
   type: ProjectCategory;
   year: string;
   coverImage: string;
@@ -36,8 +38,46 @@ const cdn = (id: string, asset: string) => `crafteako/projects/${id}/${asset}`;
 const asem = (file: string) => `/albums/asem-himal/${file}`;
 const claire = (file: string) => `/albums/claire-daniel/${file}`;
 const samantha = (file: string) => `/albums/samantha-rob/${file}`;
+const bhattu = (id: string) => `/albums/bhattu/photos/${id}.jpg`;
+
+// The portfolio features a selection. Shared photos open in the full weekend roll.
+const weekendFrame = (shareId: string, width: number, height: number, alt: string): AlbumImage =>
+  ({ src: bhattu(shareId), shareId, width, height, alt });
 
 export const projects: Project[] = [
+  {
+    id: "bhattu",
+    firstName: "Navin",
+    lastName: "Bhattarai",
+    displayTitle: "Navin “Bhattu” Bhattarai",
+    shortTitle: "For Bhattu",
+    type: "Graduation",
+    year: "2026",
+    coverImage: bhattu("c9895"),
+    coverOrientation: "landscape",
+    featuredImage: bhattu("c9736"),
+    description:
+      "Nine of us came to St. Louis for Navin’s graduation. We put our phone clips, his portraits and a letter to Bhattu in one album.",
+    venue: "Washington University in St. Louis",
+    location: "St. Louis, MO",
+    format: "Graduation Weekend",
+    albumImages: [
+      weekendFrame("c9736", 1855, 3000, "Navin Bhattarai smiling in his green WashU gown and Nepal stole, holding a bouquet"),
+      weekendFrame("c9740", 2000, 3000, "Bhattu in profile with a red tassel and a bouquet of roses"),
+      weekendFrame("c9743", 2000, 3000, "The sun shining through the tassel on Navin’s cap"),
+      weekendFrame("c9787e", 3000, 2000, "Bhattu laughing in the middle of a handshake with Rijul"),
+      weekendFrame("c9815", 3000, 2000, "Arika Didi giving Bhattu the first chocolate after the ceremony"),
+      weekendFrame("c9850", 3000, 2000, "Navin sitting cross-legged on the Danforth Campus seal"),
+      weekendFrame("c9855e", 3000, 2000, "Navin looking across campus from the top of the steps"),
+      weekendFrame("c9862e", 2733, 3000, "Navin on the stone steps with his bouquet beside him"),
+      weekendFrame("c9888", 3000, 2612, "Bhattu seen from above on the steps"),
+      weekendFrame("c9895", 3000, 2000, "Bhattu lying on the grass in sunglasses with yellow roses under his arm"),
+      weekendFrame("c9911", 3000, 2000, "Navin silhouetted against the classroom windows"),
+      weekendFrame("c9922", 3000, 1829, "Bhattu with his feet up and flowers on the desk in the lecture hall"),
+      weekendFrame("c9926", 2799, 3000, "Bhattu leaning back with his arms across the seats"),
+      weekendFrame("c9960", 3000, 2000, "Navin beside the chalkboard with Bhattu ’26 and a little graduation cap drawn in chalk"),
+    ],
+  },
   {
     id: "asem-himal",
     aliases: ["himal-asem"],

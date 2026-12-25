@@ -18,13 +18,13 @@ const categories: Record<ProjectCategory, string> = {
 
 export const metadata = pageMetadata(
   "Explore photography & film | Crafteako",
-  "Browse weddings, proposals, graduation sessions and portraits by Rijul Poudel, in Lawrence and Kansas City.",
+  "Browse weddings, proposals, graduation sessions and portraits by Rijul Poudel in Lawrence, Kansas City and St. Louis.",
   "/portfolio",
   "/albums/asem-himal/cover.jpg",
 );
 
 const leads = [
-  ["asem-himal", 20], ["linh", 1], ["claire-daniel", 6], ["paperplane", 1],
+  ["bhattu", 10], ["asem-himal", 20], ["linh", 1], ["claire-daniel", 6], ["paperplane", 1],
   ["samantha-rob", 10], ["asem-himal", 2], ["xavier", 1], ["bijay", 2],
 ] as const;
 
@@ -86,7 +86,7 @@ export default async function Explore({ searchParams }: Props) {
             {albums.map(p => (
               <Link key={p.id} href={`/albums/${p.id}`}>
                 <div className="relative aspect-[4/3] frame-zoom bg-warm-stone">
-                  <StudioImage src={p.coverImage} alt={p.displayTitle} fill sizes="(max-width: 600px) 92vw, 33vw"
+                  <StudioImage src={p.coverImage} alt="" fill sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 33vw"
                     className="object-cover" style={{ objectPosition: p.coverPosition }} />
                 </div>
                 <h2>{p.displayTitle}</h2>

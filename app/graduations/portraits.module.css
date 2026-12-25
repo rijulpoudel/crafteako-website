@@ -57,6 +57,17 @@
   transition: opacity .25s;
 }
 .column a:is(:hover, :focus-visible) span { opacity: 1; }
+@media (hover: none), (max-width: 700px) {
+  .column span {
+    opacity: 1;
+    font-size: clamp(.8rem, 3.4vw, .94rem);
+    padding: 2.75rem .35rem .85rem;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .intro h1 { font-size: 6.5vw; }
+  .intro div { font-size: clamp(.76rem, 1.6vw, .88rem); }
+}
 .invite {
   width: min(92%, 1320px);
   margin-inline: auto;
@@ -88,7 +99,7 @@
 @media (max-width: 700px) {
   .wall { padding: 2rem var(--edge) 0; }
   .intro { position: static; width: 100%; gap: 8px; flex-wrap: wrap; margin-bottom: 1.65rem; }
-  .intro h1 { font-size: 13vw; }
+  .intro h1 { font-size: 11.75vw; }
   .intro div { font-size: clamp(.72rem, 3.2vw, 1rem); }
   .pan { overflow: visible; }
   .track { width: auto; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 9vw; }
