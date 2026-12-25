@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 376 204">
+  <defs>
+    <g id="bloom" stroke="#533820" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 6Q-4 43 4 87M0 43q-20-6-20-23Q-1 23 0 43" fill="#4e8656" stroke="#244f39" stroke-width="2.5"/>
+      <path fill="#ffca32" d="M-7 8q-15 6-16-5-1-7 11-6-11-10-4-15 6-5 12 8Q-4-25 5-21q6 2 2 13Q18-20 21-11t-11 12Q25 2 20 11q-5 6-14-4Q7 21-2 19q-8-1-5-11Z"/>
+      <circle r="6.8" fill="#a64a25"/>
+    </g>
+    <g id="wheel" stroke="#1e322d" stroke-width="3.2">
+      <path fill="#243833" d="M-24 0q0-26 25-25Q24-24 24 1 23 25 0 24T-24 0"/>
+      <circle r="14" fill="#e7e0c6"/><circle r="6" fill="#709489"/>
+    </g>
+  </defs>
+  <g transform="translate(0 2)">
+    <use xlink:href="#bloom" transform="translate(24 85) rotate(-25) scale(.88)"/>
+    <use xlink:href="#bloom" transform="translate(56 46) rotate(-17) scale(.91)"/>
+    <use xlink:href="#bloom" transform="translate(100 25) rotate(-3)"/>
+    <use xlink:href="#bloom" transform="translate(152 35) rotate(17)"/>
+    <use xlink:href="#bloom" transform="translate(191 60) rotate(31) scale(.94)"/>
+    <use xlink:href="#bloom" transform="translate(64 91) rotate(-11) scale(.9)"/>
+    <use xlink:href="#bloom" transform="translate(101 66) rotate(4) scale(.9)"/>
+    <use xlink:href="#bloom" transform="translate(141 81) rotate(9)"/>
+    <use xlink:href="#bloom" transform="translate(175 103) rotate(19) scale(.82)"/>
+  </g>
+  <g stroke="#163b31" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M24 118q82-3 178 0l2-62q37-5 74-1l30 50 45 8q10 2 10 13v40l-17 2q-5-33-34-32t-29 34l-165 2q-4-34-30-34t-30 34l-35-4Z" fill="#62947b"/>
+    <path d="M26 126h166M200 119v47m9-61 84 0-23-41-59 1Z" fill="#f6efd5"/>
+    <path d="M212 118v42h59l11-42M222 121h16m2-54v36" fill="none"/>
+    <path d="M346 121h17v15h-17Z" fill="#fbd755"/><path d="M24 134h10v13H24Z" fill="#bd4d32"/>
+    <path d="M345 156h24v12h-23M17 159h33v11H17Z" fill="#efdec1"/>
+    <use xlink:href="#wheel" x="88" y="169"/><use xlink:href="#wheel" x="314" y="166"/>
+    <path d="M18 197q177-3 342-3" fill="none" stroke-width="2"/>
+    <path d="M246 145q-17-13-10-17 4-3 10 5 6-9 11-3t-11 15Z" fill="#ffc941" stroke-width="1.4"/>
+  </g>
+</svg>
